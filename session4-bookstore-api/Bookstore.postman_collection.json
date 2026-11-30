@@ -1,0 +1,102 @@
+{
+  "info": {
+    "name": "Iskandar - Session 5 starting point",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "List authors",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/authors"
+      }
+    },
+    {
+      "name": "Get author 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/authors/1"
+      }
+    },
+    {
+      "name": "List publishers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/publishers"
+      }
+    },
+    {
+      "name": "List books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/books"
+      }
+    },
+    {
+      "name": "Search books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/books?title=the"
+      }
+    },
+    {
+      "name": "Get The Firm",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/books/0099826704"
+      }
+    },
+    {
+      "name": "Get copy 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/books/0099826704/copies/1"
+      }
+    },
+    {
+      "name": "Rent copy 1 (changes status)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "{{baseUrl}}/books/0099826704/copies/1/rent"
+      }
+    },
+    {
+      "name": "Return copy 1 (restores available)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "{{baseUrl}}/books/0099826704/copies/1/return"
+      }
+    },
+    {
+      "name": "Bad copy number: expect 400",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "{{baseUrl}}/books/0099826704/copies/0/rent"
+      }
+    },
+    {
+      "name": "Missing copy: expect 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/books/0099826704/copies/99"
+      }
+    }
+  ]
+}

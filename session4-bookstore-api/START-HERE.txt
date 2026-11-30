@@ -1,0 +1,58 @@
+SESSION 5 STARTING POINT
+
+Edit app.js. It contains the completed lab routes in one file.
+Your original Session 1 project is preserved in ../session1-bookcat-api.
+
+RUN IN VS CODE
+Open this folder in VS Code, then Terminal > New Terminal:
+  npm.cmd install       (only needed after downloading a fresh copy)
+  npm.cmd run dev       (automatically restarts when you save)
+Or use node app.js and restart manually after edits.
+Stop a server you started in your terminal with Ctrl+C.
+Only run one project on port 3000 at a time.
+
+TRY THESE
+http://localhost:3000/authors
+http://localhost:3000/authors/1
+http://localhost:3000/publishers
+http://localhost:3000/books
+http://localhost:3000/books?title=the
+http://localhost:3000/books/0099826704/copies/1
+Import Bookstore.postman_collection.json into Postman for request examples.
+Rent and return use PUT, so test them in Postman rather than the address bar.
+
+WHERE THE CODE CAME FROM
+Lab 5: Author CRUD; Publisher CRUD follows the same pattern.
+Labs 6 and 10: book list/search, one book, book + author transaction.
+Lab 7: get/update/delete one copy by ISBN and CopyNo.
+Labs 8 and 9: checkAvailable, markRented, markReturned, rent/return + Joi.
+The optional Book update and author/book JOIN exercises are not included.
+
+LOCAL DATABASE SETUP
+.env selects the existing NPBookstore database on localhost:1433.
+This laptop uses Windows authentication through mssql/msnodesqlv8 and
+ODBC Driver 18. It does not need a SQL password or changes to SQL services.
+This differs from the SQL-login setup in the handout. The route queries
+and response formats are the same. On a different computer, copy
+.env.example to .env and configure that computer's database/login.
+Driver documentation: https://tediousjs.github.io/node-mssql/
+.env and node_modules are excluded from Git.
+
+SMALL COMPATIBILITY CHANGES
+Each handler opens its own ConnectionPool, avoiding shared connections
+being closed by simultaneous requests. UPDATE routes check the returned
+recordset for a missing row, which works with this Windows driver.
+The SQL certificate is trusted locally, as in the lab's development setup.
+
+VERIFIED
+41 live API checks passed, including CRUD, search, 400/404/409/500 responses,
+transaction rollback and deletion of only the selected copy.
+Six simultaneous book reads also passed. Temporary test records were removed.
+No existing course records were deleted or changed by these checks.
+
+FOR SESSION 5
+Keep the routes and helpers in app.js while planning the split.
+The Session 5 slides say to complete split-plan.docx; Session 6 performs
+the refactor into models and controllers. Obtain the template from
+Brightspace and complete the plan with your tutor. No quiz, submission,
+or tutor sign-off has been completed for you.

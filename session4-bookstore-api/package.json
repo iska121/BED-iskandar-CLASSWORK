@@ -1,0 +1,18 @@
+{
+  "name": "session4-bookstore-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Labs 5-10 complete; starting point for Session 5",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "joi": "^18.3.2",
+    "msnodesqlv8": "^6.3.0",
+    "mssql": "^12.8.3"
+  }
+}
